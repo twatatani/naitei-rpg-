@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>売却確認</title>
+	<style>
+		body {
+			background-image: url('/images/shop.png');
+			background-size: cover;
+			background-attachment: fixed;
+			background-position: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: flex-start;
+			min-height: 100vh;
+			margin: 0;
+			color: #f4e4bc;
+			font-family: 'Georgia', 'serif';
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+			padding-top: 40px;
+		}
+
+		h1 {
+			font-size: 2.2em;
+			margin-bottom: 20px;
+			letter-spacing: 2px;
+		}
+
+		.box {
+			background: rgba(0, 0, 0, 0.7);
+			border: 2px solid #a1887f;
+			border-radius: 10px;
+			padding: 20px 30px;
+			width: 400px;
+			margin-bottom: 30px;
+		}
+
+		.btn-area {
+			display: flex;
+			gap: 20px;
+			margin-top: 20px;
+		}
+
+		a {
+			display: block;
+			padding: 10px 20px;
+			background: rgba(78, 52, 46, 0.8);
+			color: #ffcc00;
+			text-decoration: none;
+			border: 2px solid #a1887f;
+			border-radius: 8px;
+			font-weight: bold;
+			transition: 0.3s;
+		}
+
+		a:hover {
+			background: rgba(244, 228, 188, 0.8);
+			color: #4e342e;
+			transform: scale(1.05);
+		}
+	</style>
+</head>
+
+<body th:with="thing=${response.shopList[response.slotNo]}">
+	<h1 th:text="|${thing?.name}だね？本当に売っていいのかい？|">売却確認</h1>
+	<div class="box">
+		<h2 th:text="${thing?.name}">名前</h2>
+		<p>売値：<span th:text="${thing?.price}"></span> G</p>
+		<p th:text="${thing?.description}">説明文</p>
+	</div>
+	<div class="box" th:if="${response.statusPreview != null}">
+		<h3>売却して装備を外した場合のステータス変化</h3>
+		<p>攻撃：<span th:text="${response.statusPreview.beforeAtk}"></span> → <span
+				th:text="${response.statusPreview.afterAtk}"></span></p>
+		<p>防御：<span th:text="${response.statusPreview.beforeDef}"></span> → <span
+				th:text="${response.statusPreview.afterDef}"></span></p>
+		<p>HP：<span th:text="${response.statusPreview.beforeHp}"></span> → <span
+				th:text="${response.statusPreview.afterHp}"></span></p>
+		<p>MP：<span th:text="${response.statusPreview.beforeMp}"></span> → <span
+				th:text="${response.statusPreview.afterMp}"></span></p>
+		<p>素早さ：<span th:text="${response.statusPreview.beforeSpd}"></span> → <span
+				th:text="${response.statusPreview.afterSpd}"></span></p>
+		<p>賢さ：<span th:text="${response.statusPreview.beforeWis}"></span> → <span
+				th:text="${response.statusPreview.afterWis}"></span></p>
+		<p>幸運：<span th:text="${response.statusPreview.beforeLuk}"></span> → <span
+				th:text="${response.statusPreview.afterLuk}"></span></p>
+	</div>
+	<div class="btn-area">
+		<a th:href="@{/shop/dealisdonesell(slotIndex=${response.slotNo})}">はい！</a>
+		<a th:href="@{/shop/sell}">売らない</a>
+	</div>
+	<div id="error-modal" class="modal" style="display:none;">
+		<div class="modal-content">
+			<p id="error-message" class="modal-text"></p>
+			<button class="modal-btn" onclick="closeModal()">OK</button>
+		</div>
+	</div>
+<style>
+	.modal {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.6);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 999;
+	}
+
+	.modal-content {
+		background: rgba(0, 0, 0, 0.85);
+		border: 3px solid #a1887f;
+		border-radius: 12px;
+		padding: 25px 30px;
+		width: 320px;
+		text-align: center;
+		color: #f4e4bc;
+		font-family: 'Georgia', serif;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+	}
+
+	.modal-text {
+		font-size: 1.2em;
+		margin-bottom: 20px;
+	}
+
+	.modal-btn {
+		padding: 10px 25px;
+		background: rgba(78, 52, 46, 0.8);
+		color: #ffcc00;
+		border: 2px solid #a1887f;
+		border-radius: 8px;
+		font-weight: bold;
+		cursor: pointer;
+		transition: 0.3s;
+	}
+
+	.modal-btn:hover {
+		background: rgba(244, 228, 188, 0.8);
+		color: #4e342e;
+		transform: scale(1.05);
+	}
+</style>
+<script> 
+	function showError(message) {
+		document.getElementById("error-message").textContent = message; 
+		document.getElementById("error-modal").style.display = "flex";
+	} 
+	function closeModal() {
+		document.getElementById("error-modal").style.display = "none";
+	} 
+</script>
+<script th:if="${error != null}"> 
+	showError("[[${error}]]"); 
+</script>
+</body>
+
+</html>

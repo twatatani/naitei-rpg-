@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.naitei.repository.PlayerItemMapper">
+<resultMap id="itemMap" type="com.example.naitei.entity.Item">
+        <id property="itemId" column="item_id"/>
+        <result property="effect" column="effect"/>
+        <result property="value" column="value"/>
+
+        <result property="id" column="thing_id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="price" column="price"/>
+        <result property="rarity" column="rarity"/>
+</resultMap>
+<resultMap id="playerItemMap" type="com.example.naitei.entity.PlayerItem">
+	<id property="slotNo" column="slot_no"/> 
+	<result property="id" column="player_id"/>
+	<result property="itemId" column="item_id"/>
+	<association property="item" resultMap="itemMap" ></association>
+</resultMap>
+
+<!-- [select]全持物閲覧 -->
+<select id="findAllByPlayerId" resultMap="playerItemMap">
+	SELECT 
+		pi.player_id, 
+		pi.slot_no, 
+		pi.item_id,
+		
+		i.id AS item_id, 
+		i.effect, 
+		i.value, 
+		
+		t.id AS thing_id, 
+		t.name, 
+		t.description, 
+		t.price, 
+		t.rarity 
+	FROM player_item pi 
+	LEFT JOIN item i ON pi.item_id = i.id 
+	LEFT JOIN thing t ON i.thing_id = t.id 
+	WHERE pi.player_id = #{player_id} 
+	ORDER BY pi.slot_no;
+</select>
+<!-- [select]持物閲覧 -->
+<select id="getPlayerItemBySlot" resultMap="playerItemMap">
+	SELECT 
+		pi.player_id,
+		pi.slot_no,
+		pi.item_id,
+		
+		i.id AS item_id,
+		i.effect,
+		i.value,
+		
+		t.id AS thing_id,
+		t.name,
+		t.description,
+		t.price,
+		t.rarity
+		
+		FROM player_item pi
+		LEFT JOIN item i ON pi.item_id = i.id 
+		LEFT JOIN thing t ON i.thing_id = t.id 
+		WHERE pi.player_id = #{player_id} AND pi.slot_no = #{slot_no};
+</select>
+<!-- [update]持物上書き -->
+<update id="updateSlot">
+	UPDATE player_item
+	SET item_id = #{item_id}
+	WHERE player_id = #{player_id} AND slot_no = #{slot_no};
+</update>
+<!-- [delete]1スロット削除 -->
+<update id="deleteSlot">
+	UPDATE player_item
+	SET item_id = NULL
+	WHERE player_id = #{player_id} AND slot_no = #{slot_no};
+</update>
+<!-- [insert]新規作成 -->
+<insert id="createInitialItemBox">
+	INSERT INTO player_item (player_id,slot_no,item_id)
+	VALUES
+		(#{player_id},1,NULL),
+		(#{player_id},2,NULL),
+		(#{player_id},3,NULL),
+		(#{player_id},4,NULL),
+		(#{player_id},5,NULL);
+</insert>
+<!-- [delete]全削除 -->
+<delete id="deleteAllByPlayerId">
+	DELETE FROM player_item
+	WHERE player_id = #{player_id};
+</delete>
+</mapper>

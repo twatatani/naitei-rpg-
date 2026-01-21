@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
+	<title>ショップ画面</title>
+	<style>
+		body {
+			background-image: url('/images/shop.png');
+			background-size: cover;
+			background-attachment: fixed;
+			background-position: center;
+
+			/* --- 文字の位置・フォントの調整 --- */
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			/* 左右中央揃え */
+			justify-content: center;
+			/* 上下中央揃え（画面の高さが必要） */
+			min-height: 100vh;
+			/* 画面いっぱいの高さ */
+			margin: 0;
+
+			color: #f4e4bc;
+			/* 羊皮紙のような色 */
+			font-family: 'Uncial Antiqua', serif;
+			/* セリフ体（中世風） */
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+			/* 文字の影を強くして読みやすく */
+		}
+
+		h1 {
+			font-size: 2.5em;
+			/* 文字を大きく */
+			margin-bottom: 30px;
+			/* 下のメニューとの間隔 */
+			letter-spacing: 2px;
+			/* 文字の間隔を広げる */
+		}
+
+		ul {
+			list-style: none;
+			/* 箇条書きのポッチを消す */
+			padding: 0;
+			width: 300px;
+			/* メニューの幅を固定 */
+		}
+
+		li {
+			margin: 15px 0;
+		}
+
+		/* ボタンのデザイン */
+		a {
+			display: block;
+			padding: 10px;
+			background: rgba(78, 52, 46, 0.8);
+			/* 濃い茶色（半透明） */
+			color: #ffcc00;
+			/* 金色 */
+			text-decoration: none;
+			border: 2px solid #a1887f;
+			border-radius: 8px;
+			font-weight: bold;
+			transition: 0.3s;
+		}
+
+		a:hover {
+			background: rgba(244, 228, 188, 0.8);
+			color: #4e342e;
+			transform: scale(1.05);
+			/* 少し大きくする */
+		}
+
+		table {
+			margin-top: 40px;
+			background: rgba(0, 0, 0, 0.7);
+			border: 2px solid #a1887f;
+			border-collapse: collapse;
+		}
+
+		td {
+			padding: 10px 20px;
+			font-size: 1.2em;
+		}
+		
+		.back_main {
+		    position: fixed;     /* 画面に対して固定位置にする */
+		    right: 20px;         /* 右端から20px */
+		    bottom: 20px;        /* 下端から20px */
+		    
+		    display: block;
+		    padding: 10px 20px;
+		    background: rgba(78, 52, 46, 0.8); /* 他のボタンと同じ濃い茶色 */
+		    color: #ffcc00;                    /* 他のボタンと同じ金色 */
+		    text-decoration: none;
+		    border: 2px solid #a1887f;
+		    border-radius: 8px;
+		    font-weight: bold;
+		    transition: 0.3s;
+		    text-shadow: none;   /* ボタン内の文字影を調整 */
+		    z-index: 1000;       /* 他の要素より上に表示 */
+		}
+
+		.back_main:hover {
+		    background: rgba(244, 228, 188, 0.8); /* ホバー時の色も統一 */
+		    color: #4e342e;
+		    transform: scale(1.05);
+		}
+	</style>
+</head>
+
+<body>
+	<h1 th:if="${afterDeal == null}"> いらっしゃい、今日は何の用だい？ </h1> 
+	<h1 th:if="${afterDeal != null}"> まいど！他にも何か用があるかい？ </h1>
+	<ul>
+		<li><a th:href="@{/shop/sell}">物を売る</a></li>
+		<li><a th:href="@{/shop/buy}">物を買う</a></li>
+	</ul>
+	<table border="1">
+		<tr>
+			<td th:text="|${hero.name}の所持金|">所持金</td>
+			<td th:text="|${money.amount}G|">所持金</td>
+		</tr>
+	</table>
+	
+	<a href="/main" class="back_main">メイン画面に戻る</a>
+</body>
+
+</html>

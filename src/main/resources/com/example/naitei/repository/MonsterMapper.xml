@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.MonsterMapper">
+
+    <!-- Monster + Item + Thing を一括で取得 -->
+    <resultMap id="monsterWithItemMap" type="com.example.naitei.entity.Monster">
+        <id property="id" column="monster_id"/>
+        <result property="monstername" column="monstername"/>
+        <result property="hp" column="hp"/>
+        <result property="mp" column="mp"/>
+        <result property="atk" column="atk"/>
+        <result property="def" column="def"/>
+        <result property="spd" column="spd"/>
+        <result property="wiz" column="wiz"/>
+        <result property="luk" column="luk"/>
+        <result property="money" column="money"/>
+        <result property="exp" column="exp"/>
+        <result property="image" column="image"/>
+        <result property="encountid" column="encountid"/>
+        <result property="isLassBoss" column="isLassBoss"/>
+
+        <!-- ネストして Item をマッピング -->
+        <association property="item" javaType="com.example.naitei.entity.Item">
+            <id property="itemId" column="item_id"/>
+            <result property="effect" column="effect"/>
+            <result property="value" column="value"/>
+            
+            <!-- Thing のフィールドも継承分をマッピング -->
+            <result property="id" column="thing_id"/>
+            <result property="name" column="thing_name"/>
+            <result property="description" column="thing_description"/>
+            <result property="price" column="thing_price"/>
+            <result property="rarity" column="thing_rarity"/>
+        </association>
+    </resultMap>
+
+    <!-- selectMonster メソッド -->
+    <select id="selectMonster" resultMap="monsterWithItemMap">
+        SELECT
+            m.id AS monster_id,
+            m.monstername,
+            m.hp,
+            m.mp,
+            m.atk,
+            m.def,
+            m.spd,
+            m.wiz,
+            m.luk,
+            m.money,
+            m.exp,
+            m.image,
+            m.encountid,
+            m.islassboss,
+            i.id AS item_id,
+            i.effect,
+            i.value,
+            t.id AS thing_id,
+            t.name AS thing_name,
+            t.description AS thing_description,
+            t.price AS thing_price,
+            t.rarity AS thing_rarity
+        FROM monster m
+        LEFT JOIN item i ON m.item = i.id
+        LEFT JOIN thing t ON i.thing_id = t.id
+        WHERE m.encountid = #{mapid}
+        ORDER BY RANDOM()
+        LIMIT 2
+    </select>
+
+</mapper>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.naitei.repository.PlayerArmMapper">
+	<resultMap id="ArmResultMap"
+		type="com.example.naitei.entity.Arm">
+
+		<!-- arm テーブル -->
+		<id property="armId" column="arm_id" />
+
+		<result property="armType" column="arm_type"
+			javaType="com.example.naitei.entity.ArmType"
+			typeHandler="org.apache.ibatis.type.EnumTypeHandler" />
+
+		<result property="atk" column="atk" />
+		<result property="def" column="def" />
+		<result property="hp" column="hp" />
+		<result property="mp" column="mp" />
+		<result property="spd" column="spd" />
+		<result property="wis" column="wis" />
+		<result property="luk" column="luk" />
+
+		<!-- thing（親クラス） -->
+		<result property="id" column="thing_id" />
+		<result property="name" column="name" />
+		<result property="description" column="description" />
+		<result property="price" column="price" />
+		<result property="rarity" column="rarity" />
+
+	</resultMap>
+	<!-- [select]装備品参照 -->
+	<select id="findEquippedArm" resultMap="ArmResultMap">
+		SELECT
+		a.arm_id,
+		a.arm_type,
+		a.atk,
+		a.def,
+		a.hp,
+		a.mp,
+		a.spd,
+		a.wis,
+		a.luk,
+
+		t.thing_id,
+		t.name,
+		t.description,
+		t.price,
+		t.rarity
+		FROM player_arm pa
+		JOIN arm a ON pa.arm_id = a.arm_id
+		JOIN thing t ON a.thing_id = t.thing_id
+		WHERE pa.player_id =#{playerId} AND pa.arm_type = #{armType};
+	</select>
+	<!-- [update]装備 -->
+	<update id="equip">
+		UPDATE player_arm
+		SET arm_id=#{armId}
+		WHERE player_id =#{playerId} AND arm_type = #{armType};
+	</update>
+
+	<!-- [update]外す -->
+	<update id="unequip">
+		UPDATE player_arm
+		SET arm_id=NULL
+		WHERE player_id =#{playerId} AND arm_type = #{armType};
+	</update>
+
+	<!-- [insert]装備欄作成 -->
+	<insert id="createArmSlot">
+		INSERT INTO player_arm (player_id,arm_type,arm_id)
+		VALUES
+		(#{playerId},#{armType},NULL);
+	</insert>
+
+	<!-- [delete]装備欄削除 -->
+	<delete id="deleteArmSlot">
+		DELETE FROM player_arm
+		WHERE player_id = #{playerId} AND
+		arm_type = #{armType};
+	</delete>
+
+	<!-- [insert]新規作成 -->
+	<insert id="createInitialPlayerArms">
+		INSERT INTO player_arm (player_id,arm_type,arm_id)
+		VALUES
+		(#{playerId},'WEAPON',NULL),
+		(#{playerId},'ARMOR',NULL),
+		(#{playerId},'SHIELD',NULL)
+	</insert>
+
+	<!-- [delete]全削除 -->
+	<delete id="deleteAllByPlayerId">
+		DELETE FROM player_arm
+		WHERE player_id = #{playerId};
+	</delete>
+</mapper>

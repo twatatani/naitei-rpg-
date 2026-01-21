@@ -1,0 +1,77 @@
+body {
+  background: #202020;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  color: #fff;
+}
+
+.status-window {
+  width: 630px;
+  padding: 20px;
+  margin: 40px auto;
+  background: linear-gradient(#2a4fa3, #1d3b7a);
+  border: 4px solid #c8d8ff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #000;
+  justify-content: space-around; /* 均等に配置 */
+
+
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.face-icon {
+  width: 90px;
+  height: 90px;
+  background: #eee;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  margin-right: 20px;
+  background-image: url("/images/allen.png");
+  background-size: cover;      /* 枠いっぱいに表示 */
+  background-position: center; /* 中央に配置 */
+
+
+}
+
+.info .name {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.info .level,
+.info .job {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.stats {
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  margin: 6px 0;
+}
+
+.row span {
+  min-width: 90px;
+}
+
+.space {
+  flex: 1;
+}
+
+.equip .title {
+  font-size: 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #fff;
+  display: inline-block;
+}
+
+.item {
+  margin: 4px 0;
+}

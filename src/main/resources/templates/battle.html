@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>戦闘中</title>
+    <link rel="stylesheet" href="/css/battle.css">
+</head>
+
+<body>
+    <!-- プレイヤー情報 -->
+    <table class="playerParameter">
+        <tr>
+            <th>名前</th>
+            <td id="playerName" th:text="${battleData.player.name}"></td>
+        </tr>
+        <tr>
+            <th>HP</th>
+            <td id="playerHp" th:text="${battleData.player.hp}"></td>
+        </tr>
+        <tr>
+            <th>MP</th>
+            <td id="playerMp" th:text="${battleData.player.mp}"></td>
+        </tr>
+        <tr>
+            <th>Lv</th>
+            <td id="playerMp" th:text="${battleData.player.lvl}"></td>
+        </tr>
+    </table>
+
+    <!-- 敵画像 -->
+    <div class="monster-container">
+        <div class="enemy-container"
+             th:each="m,iterStat : ${battleData.monsters}"
+             th:data-monster="${iterStat.index}"
+             th:data-is-boss="${m.isLassBoss}">
+            <img th:src="${m.image}" class="monster">
+            <div class="arrow">▼</div>
+        </div>
+    </div>
+
+    <!-- 戦闘コマンド -->
+    <div class="battleArea">
+        <div class="battleInfo" id="commandWindow">
+            <div class="battleInfoCommand" onclick="showBattleMenu()">たたかう</div>
+            <div class="battleInfoCommand" onclick="run()">にげる</div>
+        </div>
+
+        <!-- 魔法ウィンドウ -->
+        <div id="magicWindow" class="magicWindow">
+            <div class="magicButton"
+                 th:each="magic : ${battleData.magics}"
+                 th:text="${magic.name}"
+                 th:data-id="${magic.id}"
+                 th:data-name="${magic.name}"
+                 th:data-type="${magic.type}"
+                 th:data-mp-cost="${magic.mpCost}"
+                 th:data-effect="${magic.effect}"
+                 th:data-skill-level="${magic.skillLevel}"
+                 onclick="useMagic(this.dataset)">
+            </div>
+
+            <div class="magicButton" onclick="closeMagicWindow()">もどる</div>
+        </div>
+
+        <!-- アイテムウィンドウ -->
+        <div id="itemWindow" class="itemWindow">
+            <div class="itemButton"
+                 th:each="i : ${battleData.itemBox.items}"
+                 th:if="${i.item != null}"
+                 th:text="${i.item.name}"
+                 th:data-slot-no="${i.slotNo}"      
+                 th:data-item-name="${i.item.name}"
+                 th:data-item-effect="${i.item.effect}"
+                 th:data-item-value="${i.item.value}"
+                 onclick="useItem(this.dataset)">
+            </div>
+
+            <div class="itemButton" onclick="closeItemWindow()">もどる</div>
+        </div>
+
+        <!-- 敵選択用 -->
+        <div class="monsterInfo">
+            <div class="enemy" th:each="m,iterStat : ${battleData.monsters}"
+                 th:data-monster="${iterStat.index}"
+                 th:text="${m.monstername}">
+            </div>
+        </div>
+
+        <!-- メッセージ表示 -->
+        <div class="messageWindow" id="messageWindow"></div>
+    </div>
+
+    <!-- playerのパラメータ -->
+    <input type="hidden" id="playerId" th:value="${battleData.player.id}">
+    <input type="hidden" id="playerHp" th:value="${battleData.player.hp}">
+    <input type="hidden" id="playerMp" th:value="${battleData.player.mp}">
+    <input type="hidden" id="playerAtk" th:value="${battleData.player.atk}">
+    <input type="hidden" id="playerDef" th:value="${battleData.player.def}">
+    <input type="hidden" id="playerWis" th:value="${battleData.player.wis}">
+    <input type="hidden" id="playerSpd" th:value="${battleData.player.spd}">
+    <input type="hidden" id="playerLuk" th:value="${battleData.player.luk}">
+    <input type="hidden" id="playerLvl" th:value="${battleData.player.lvl}">
+    <input type="hidden" id="playerNextLvl" th:value="${battleData.player.nextlvl}">
+    <input type="hidden" id="playerMaxHp" th:value="${battleData.player.maxHp}">
+    <input type="hidden" id="playerMaxMp" th:value="${battleData.player.maxMp}">
+    <input type="hidden" id="playerTotalHp" th:value="${battleData.player.totalHp}">
+    <input type="hidden" id="playerTotalMp" th:value="${battleData.player.totalMp}">
+    <input type="hidden" id="playerTotalAtk" th:value="${battleData.player.totalAtk}">
+    <input type="hidden" id="playerTotalDef" th:value="${battleData.player.totalDef}">
+    <input type="hidden" id="playerTotalWis" th:value="${battleData.player.totalWis}">
+    <input type="hidden" id="playerTotalSpd" th:value="${battleData.player.totalSpd}">
+    <input type="hidden" id="playerTotalLuk" th:value="${battleData.player.totalLuk}">
+    <input type="hidden" id="moneyAmount" th:value="${battleData.money.amount}">
+
+    <!-- monsterのパラメータ -->
+    <div th:each="m,iterStat : ${battleData.monsters}">
+        <input type="hidden" th:id="|monster${iterStat.index}Id|" th:value="${m.id}">
+        <input type="hidden" th:id="|monster${iterStat.index}Hp|" th:value="${m.hp}">
+        <input type="hidden" th:id="|monster${iterStat.index}Mp|" th:value="${m.mp}">
+        <input type="hidden" th:id="|monster${iterStat.index}Atk|" th:value="${m.atk}">
+        <input type="hidden" th:id="|monster${iterStat.index}Def|" th:value="${m.def}">
+        <input type="hidden" th:id="|monster${iterStat.index}Wiz|" th:value="${m.wiz}">
+        <input type="hidden" th:id="|monster${iterStat.index}Spd|" th:value="${m.spd}">
+        <input type="hidden" th:id="|monster${iterStat.index}Luk|" th:value="${m.luk}">
+        <input type="hidden" th:id="|monster${iterStat.index}Exp|" th:value="${m.exp}">
+        <input type="hidden" th:id="|monster${iterStat.index}Money|" th:value="${m.money}">
+        <input type="hidden" th:id="|monster${iterStat.index}ItemId|" th:value="${m.item != null ? m.item.itemId : ''}">
+        <input type="hidden" th:id="|monster${iterStat.index}ItemName|" th:value="${m.item != null ? m.item.name : ''}">
+        <input type="hidden" th:id="|monster${iterStat.index}IsLassBoss|" th:value="${m.isLassBoss}">
+    </div>
+
+    <script src="/js/battle.js"></script>
+    <div id="fadeOverlay"></div>
+</body>
+
+</html>

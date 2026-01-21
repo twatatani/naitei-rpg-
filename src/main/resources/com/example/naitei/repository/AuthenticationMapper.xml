@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.naitei.repository.AuthenticationMapper">
+	<select id = "selectByUserName" resultType = "com.example.naitei.entity.Authentication">
+		select user_id, username, password, authority, displayname, first_login_flag from authentications where username = #{username};
+	</select>
+	<update id = "updateFlag">
+		update authentications set first_login_flag = #{flag} where user_id = #{userId};
+	</update>
+</mapper>

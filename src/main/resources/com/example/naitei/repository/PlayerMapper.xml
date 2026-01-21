@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.PlayerMapper">
+
+
+	<!-- プレイヤーの基礎ステータス -->
+	<select id="selectPlayer" resultType="com.example.naitei.entity.Player">
+  SELECT
+    id,
+    name,
+    hp,
+    mp,
+    atk,
+    def,
+    wis,
+    spd,
+    luk,
+    lvl,
+    nextlvl,
+    max_hp AS "maxHp",
+    max_mp AS "maxMp"
+  FROM player
+  WHERE id = #{id}
+</select>
+
+
+
+
+	<!-- 装備中 Arm 一覧 -->
+	<select id="selectEquippedArms" parameterType="int"
+    resultMap="com.example.naitei.repository.ArmMapper.ArmResultMap">
+		SELECT
+		a.id AS arm_id,
+		a.thing_id,
+		a.arm_type,
+		a.atk,
+		a.def,
+		a.wis,
+		a.spd,
+		a.luk,
+		a.hp,
+		a.mp,
+		t.name,
+		t.description,
+		t.price,
+		t.rarity
+		FROM player_arm pa
+		JOIN arm a ON pa.arm_id = a.id
+		JOIN thing t ON a.thing_id = t.id
+		WHERE pa.player_id = #{playerId}
+</select>
+
+
+	<!-- 装備する（部位ごとに1件） -->
+	<insert id="equipArm">
+		INSERT INTO player_arm (player_id, arm_type, arm_id)
+		VALUES (#{playerId}, #{armType}, #{armId})
+		ON CONFLICT (player_id,
+		arm_type)
+		DO UPDATE SET arm_id = EXCLUDED.arm_id
+
+	</insert>
+
+	<!-- 装備解除 -->
+	<delete id="unequipArm">
+		DELETE FROM player_arm
+		WHERE player_id = #{playerId}
+		AND arm_type = #{armType}
+	</delete>
+
+	<select id="findArmsByType"
+		resultType="com.example.naitei.entity.Arm">
+		SELECT *
+		FROM arm
+		WHERE arm_type = #{armType}
+	</select>
+
+	<select id="findEquippedArmId" resultType="int">
+		SELECT arm_id
+		FROM
+		player_arm
+		WHERE player_id = #{playerId}
+		AND arm_type = #{armType}
+	</select>
+
+	<update id="updateHpMp" parameterType="map">
+		UPDATE player
+		SET hp =
+		#{hp}, mp = #{mp}
+		WHERE id = #{playerId}
+	</update>
+
+	<!-- プレイヤー存在確認 -->
+	<select id="countByName" resultType="int">
+		SELECT COUNT(*)
+		FROM player
+		WHERE name = #{name}
+	</select>
+	<select id="countById" resultType="int">
+		SELECT COUNT(*)
+		FROM player
+		WHERE id = #{playerId}
+	</select>
+	
+
+	<!-- 初期プレイヤー作成 -->
+	<insert id="insertPlayer"
+		parameterType="com.example.naitei.entity.Player">
+		INSERT INTO player (
+		id,
+		name,
+		hp,
+		mp,
+		max_hp, 
+		max_mp,
+		atk,
+		def,
+		wis,
+		spd,
+		luk,
+		lvl,
+		nextlvl
+		) VALUES (
+		#{id},
+		#{name},
+		#{hp},
+		#{mp},
+		#{maxHp}, 
+		#{maxMp},
+		#{atk},
+		#{def},
+		#{wis},
+		#{spd},
+		#{luk},
+		#{lvl},
+		#{nextlvl}
+		
+		)
+	</insert>
+<update id="updatePlayer" parameterType="com.example.naitei.entity.Player">
+    UPDATE player
+    SET
+        hp = #{hp},
+        mp = #{mp},
+        atk = #{atk},
+        def = #{def},
+        wis = #{wis},
+        spd = #{spd},
+        luk = #{luk},
+     <!-- 
+      exp = #{exp},
+      -->  
+        lvl = #{lvl},
+        nextlvl = #{nextlvl},
+        max_hp = #{maxHp},
+        max_mp = #{maxMp}
+    WHERE id = #{id}
+</update>
+
+
+
+</mapper>

@@ -1,0 +1,76 @@
+@font-face {
+    font-family: 'RetroDot'; 
+    src: url('/fonts/BestTen-DOT.otf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    background-color: #000; 
+    color: #fff; 
+    font-family: 'RetroDot', cursive;
+    text-align: center;
+    overflow: hidden; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+}
+
+
+h1 {
+    font-size: 8em;
+    color: #FF0000; 
+    text-shadow: 0 0 15px #ff4444, 0 0 30px #ff0000; 
+    margin: 20px 0;
+    position: relative;
+    z-index: 10;
+    
+
+    animation: flicker 1s infinite alternate;
+}
+
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 10px #ff4444, 0 0 20px #ff0000;
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.5; 
+    }
+}
+
+
+h2 {
+    font-size: 2em;
+    color: #aaa;
+    margin-top: 50px;
+    z-index: 10;
+}
+
+/* リンクボタン (yes/no) */
+a {
+    display: inline-block;
+    color: #FF0000; 
+    text-decoration: none; 
+    border: 2px solid #FF0000;
+    padding: 10px 20px;
+    margin: 0 15px;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    z-index: 10;
+    position: relative;
+}
+
+a:hover {
+    background-color: #FF0000;
+    color: #000;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+

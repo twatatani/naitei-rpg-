@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/css/opening.css">
+<title>story</title>
+<link rel="icon" href="/img/monster/kohacu.com_003134_20201026.png">
+</head>
+<body>
+	<link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+	<div id="titles"><div id="titlecontent">
+	    <p>社畜歴六百五十二年―― </p>
+		<p>世界は「魔王」の支配によって</p>
+		<p>就職難が蔓延し、</p>
+		<p>若者たちは未来を閉ざされていた。</p>
+		<br>
+		<p>王国に仕えるために必要とされる</p>
+		<p>神聖な証「内定書」。 </p>
+		<p>それは王様のもとで働く者に与えられる唯一の資格であった。</p>
+		<br>
+		<p>しかし、ある日その内定書は</p>
+		<p>魔王によって奪われ、王国は混乱に陥る。</p>
+		
+		<p>そこで立ち上がったのは</p>
+		<p class = "emphasis">勇者 <span sec:authentication="principal.displayname"></span></p>
+		<p>彼らは社畜としての柔軟性と耐久力を武器に、魔王の居城へと続くダンジョンへ挑む。</p>
+		<br>
+		<p class = "emphasis">「働く権利を取り戻せ！」 </p>
+		<br>
+		<p>仲間と共に、過酷な試練を乗り越え、魔王の手から内定書を奪還する旅が始まるのであった――。</p>
+
+	</div></div>
+	
+	<script>
+			// 自動でmain画面に遷移
+			setTimeout(() => {
+			        const curtain = document.getElementById('fade-curtain');
+			        curtain.classList.add('is-active');
+			        setTimeout(() => {
+			            window.location.href = "/";
+			        }, 4000); 
+
+			    }, 32000); 
+	</script>
+
+</body>
+<div id="fade-curtain" class="fade-out"></div>
+</html>

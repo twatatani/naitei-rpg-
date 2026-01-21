@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th = "http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/css/title-style.css">
+<title>title</title>
+</head>
+<body>
+	
+	<link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+
+	<div class="sky">
+	  <div class="scorebar">
+	    <style>
+	      .topline-mario{position:absolute;}
+	      .topline-world{position:absolute; left:55%;}
+	      .topline-time{position:absolute; left: 85%;}
+	      .bottomline-score{position:absolute; top: 90px;}
+	      .bottomline-coin{position:absolute; top: 80px; left:30%;}
+	      .bottomline-world{position:absolute; top: 90px; left:55.7%;}
+	      .bottomline-time{position:absolute; top: 90px; left:85.5%;}
+	    </style>
+	    <p><span class="topline-mario">CAL IT</span>
+	      <span class="topline-world">WORLD</span>
+	      <span class="topline-time">TIME</span>
+	      <span class="bottomline-score">OOOOOO</span>
+	      <span class="bottomline-coin"><img src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/Coin.gif" height="40px"> x OO</span>
+	      <span class="bottomline-world">1 - 1</span>
+	      <span class="bottomline-time">301</span>
+	    </p>
+	  </div>
+
+	  <img class="cloud" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/CloudSingle.gif">
+	  <img class="cloud" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/CloudDouble.gif">
+	  <img class="cloud" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/CloudTriple.gif">
+	</div>
+	
+	<div class="ground">
+		
+	<!--
+	  <div class="skyblocks">
+	    <img class="brick" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/Bricks.gif" height="70px;">
+	    <img class="brick" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/QuestionBlock.gif" height="70px;">
+	    <img class="brick" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/Bricks.gif" height="70px;">
+	    <img class="brick" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/Bricks.gif" height="70px;">
+	  </div>
+	  
+	  -->
+	  <div class="title-message">
+	  <h1 >社畜王国リクルート・サーガ</h1>
+	  	  	<h2>Questus Ultimus</h2>
+			
+			<div th:if="${param.error}"> 
+	  	  		<p>usernameまたはpasswordが違います</p>
+	  	  	</div>
+	  	  	<div th:if="${param.logout}">
+	  	  		<p>ログアウトしました</p>
+	  	  	</div>
+	  	  	<form th:action = "@{/authentication}" method = "post" th:object = "${loginForm}">
+	  	  		<div><label for = "usernameInput"> username </label>
+	  	  			<input type = "text" th:field = "*{usernameInput}">
+	  	  		</div>
+	  	  		<div><label for = "passwordInput"> password </label>
+	  	  			<input type = "password" th:field = "*{passwordInput}">
+	  	  		</div>
+	  	  		<div>
+	  	  			<input type = "submit" value = "login">
+	  	  		</div>
+	  	  	</form>
+	  </div>
+
+	  
+	  
+	  <img class="bush" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/BushSingle.gif" height="70px;">
+	  <img class="bush" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/BushDouble.gif" height="70px;">
+	  <img class="bush" src="https://raw.githubusercontent.com/LantareCode/random-this-and-thats/master/CSS/SuperMario-Animation/images/BushSingle.gif" height="70px;">
+
+	  <div class="mario"></div>
+
+	</div>
+	<script src="/js/title.js"></script>
+</body>
+</html>
+
+
+
+

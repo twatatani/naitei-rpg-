@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.MagicMapper">
+
+	<!-- 全魔法取得 -->
+	<select id="selectAllMagic"
+		resultType="com.example.naitei.entity.Magic">
+		SELECT id, name, type, mp_cost AS mpCost, effect,skilllevel AS skillLevel
+		FROM
+		magic_spells
+	</select>
+
+	<!-- IDで魔法取得 -->
+	<select id="selectMagic" parameterType="int"
+		resultType="com.example.naitei.entity.Magic">
+		SELECT id, name, type, mp_cost AS mpCost, effect,skilllevel AS skillLevel
+		FROM
+		magic_spells
+		WHERE id = #{id}
+	</select>
+
+	<!-- プレイヤーIDで魔法取得 -->
+	<select id="selectMagicByPlayerId" parameterType="int"
+		resultType="com.example.naitei.entity.Magic">
+		SELECT m.id, m.name, m.type, m.mp_cost AS mpCost, m.effect,m.skilllevel AS skillLevel
+		FROM magic_spells m
+		INNER JOIN player_magic pm ON m.id = pm.magic_id
+		WHERE pm.player_id = #{playerId}
+		ORDER BY m.id
+	</select>
+
+	<insert id="insertPlayerMagic">
+		INSERT INTO player_magic (player_id, magic_id)
+		VALUES
+		(#{playerId}, #{magicId})
+	</insert>
+
+	<delete id="deleteAllPlayerMagic">
+		DELETE FROM player_magic
+		WHERE player_id = #{playerId}
+	</delete>
+
+	<delete id="deleteSpecificPlayerMagic">
+		DELETE FROM player_magic
+		WHERE player_id = #{playerId}
+		AND magic_id = #{magicId}
+	</delete>
+
+</mapper>

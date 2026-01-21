@@ -1,0 +1,335 @@
+@charset "UTF-8";
+
+/* 画面全体 */
+body {
+    background-color: black;
+    color: azure;
+    border: 5px solid white;
+    box-sizing: border-box;
+}
+div {
+    color: azure;
+}
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.arrow {
+    position: absolute;
+    top: -130px; /* 上に表示 */
+    left: 50%; /* 横方向の中央 */
+    transform: translateX(-50%); /* 完全中央揃え */
+    font-size: 24px; /* 好みでサイズ調整 */
+    color: white;     /* 好みで色変更 */
+    pointer-events: none; /* 矢印がクリックを邪魔しないように */
+	display: none;
+}
+
+
+.attack-blink{
+	animation: monster 0.1s 2;
+}
+
+
+.battleArea {
+    position: fixed;
+    left: 20px;        
+    right: 20px;       
+        bottom: 20px;      
+    
+    display: flex;
+    flex-direction: row;
+    gap: 10px;         
+    align-items: stretch;
+    
+    box-sizing: border-box;
+}
+
+
+.battleBottom{
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: black;
+    box-sizing: border-box;
+}
+
+.battleInfo{
+    border: 2px solid white;
+    padding: 15px;
+    background-color: black;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+    width: 300px;
+    box-sizing: border-box;
+    z-index: 1; /* magicWindowより下 */
+}
+
+.battleInfoCommand{
+    padding: 10px 20px;
+    border: 2px solid white;
+    background-color: black;
+    color: azure;
+    cursor: pointer;
+    text-align: center;
+    display: block;
+    flex: 0 0 80px;
+    width: max-content;
+    min-width: 60px;
+    white-space: nowrap;
+    pointer-events: auto; /* これを明示すると安全 */
+
+    /* アニメーション追加 */
+    transition: all 0.2s ease;
+}
+
+/* カーソルを合わせた時の強調 */
+.battleInfoCommand:hover,
+.magicButton:hover,
+.itemButton:hover {
+    background-color: rgba(255, 255, 255, 0.8);  /* 明るく白っぽく */
+    color: black;                                 /* 文字は黒 */
+    transform: scale(1.1);                        /* 少し拡大 */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); /* 光を強調 */
+    transition: all 0.3s ease;                    /* 滑らかに変化 */
+}
+
+
+
+.container2{
+    left: 20px;
+}
+
+.container2 button{
+    width: 100%;
+}
+
+.container2 .center-btn{
+    align-self: center;
+}
+
+.container3.shifted{
+    left: 350px;
+    transition: left 0.2s ease;
+}
+
+.container3 .enemy{
+    display: inline-block;
+    padding: 5px 0;
+    cursor: pointer;
+    position: relative;
+    background-color: transparent;
+}
+
+
+.container4{
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    text-align: center;
+}
+
+.container4 img{
+    display: block;
+}
+
+.enemy{
+    display: inline-block;
+    cursor: default;
+    padding: 0 5px;
+    position: relative;
+    background-color: transparent;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.enemy.selectable{
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+
+.enemy:hover{
+    background-color: rgba(255,0,0,0.3);
+}
+
+.enemy-attack-blink {
+    animation: enemyBlink 0.6s ease;
+}
+
+.enemy-container{
+    position: relative;
+    display: inline-block;
+}
+
+
+.itemButton {
+    background-color: black;      /* 普段は黒 */
+    color: azure;                 /* 文字は白っぽく */
+    border: 2px solid white;
+    width: max-content;
+    min-width: 80px;
+    max-width: 80px;
+    height: 24px;
+    padding: 10px 20px;
+    text-align: center;
+    cursor: pointer;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+}
+
+
+
+.itemWindow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 266px;
+    height: 170px;
+    padding: 15px;
+    border: 2px solid white;
+    background-color: black;
+
+    display: flex;          /* flex にする */
+    flex-direction: column; /* 縦方向に並べる */
+    flex-wrap: wrap;        /* 縦折り返し */
+    gap: 12px;
+
+    overflow-y: auto;       /* 高さ超えたら縦スクロール */
+    overflow-x: hidden;     /* 横スクロールは出さない */
+
+    z-index: 10;
+    display: none;          /* 初期は非表示 */
+}
+
+
+
+
+.magicButton{
+    width: max-content;
+    min-width: 80px;
+	max-width: 80px;
+    padding: 0 20px;
+    border: 2px solid white;
+    text-align: center;
+    width: max-content;
+    height: 24px;
+    padding: 10px 20px;
+    cursor: pointer;
+	display: inline-block;
+}
+
+.magicOption:hover{
+    background-color: rgba(255,0,0,0.3);
+}
+
+.magicWindow{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 266px;
+    height: 170px;
+    padding: 15px;
+    border: 2px solid white;
+    background-color: black;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+	flex-wrap: wrap;       
+}
+
+.messageWindow{
+    flex: 2;
+    min-height: 180px;
+    padding: 10px;
+    border: 2px solid white;
+    justify-content: flex-end;
+    overflow-y: auto;
+}
+
+.monster {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+    position: relative; 
+    top: -100px;  /* 上に50px移動 */
+}
+
+
+.monsterInfoRow {
+    display: flex;
+    gap: 20px;               /* テーブル同士の間隔 */
+    justify-content: flex-start; /* 左寄せに変更 */
+    margin-top: 20px;        /* 画像との間隔 */
+    padding-left: 20px;      /* 画面の端から少し余白 */
+}
+
+
+.monster-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 110px
+
+}
+
+.monsterInfo{
+    min-width: 300px;
+    border: 2px solid white;
+    padding: 15px;
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.playerParameter{
+    width: auto;
+    min-width: 120px;
+    height: 120px;
+    border: 2px solid white;
+    margin: 20px;
+    background-color: black;
+    text-align: center;
+}
+
+
+#fadeOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    opacity: 0;             /* 最初は透明 */
+    pointer-events: none;   /* クリックを透過 */
+    transition: opacity 1s ease; /* 徐々に暗転 */
+    z-index: 9999;          /* 他の要素より前面 */
+}
+
+@keyframes enemyBlink {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(2); }
+    100% { filter: brightness(1); }
+}
+
+@keyframes monster{
+    0% {opacity: 1;}
+    50% {opacity: 0;}
+    100% {opacity: 1;}
+}

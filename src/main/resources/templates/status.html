@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ステータス画面</title>
+    <link rel="stylesheet" href="/css/status.css">
+</head>
+<body>
+<div class="status-window">
+    <!-- ===== 左：ステータス ===== -->
+    <div class="left-area">
+        <!-- 顔アイコン＋名前 -->
+        <div class="header">
+            <div class="face-icon"></div>
+            <div class="info">
+                <div class="name">
+                    <span th:text="${player?.name ?: '名無し'}">アレン</span>
+                </div>
+                <div class="level">
+                    Lv: <span id="lvl" th:text="${player?.lvl ?: 0}">0</span>
+                </div>
+<!--                <div class="job">
+                    職業：<span th:text="${player?.job ?: '無職'}">勇者</span>
+                </div>-->
+            </div>
+            <!-- 既存のステータス表示 -->
+            <div>次のレベルまで：<span id="nextlvl" th:text="${player?.nextlvl ?: 0}">0</span></div>
+        </div>
+		<h3>ステータス</h3>
+
+		<div class="status-line">
+		    <span class="label">HP</span>
+		    <span id="hp" th:text="${player.totalHp}">0</span> /
+		    <span id="hp-max" th:text="${player.maxHp}">0</span>
+		</div>
+		<div class="status-bar">
+		    <div id="hp-bar" class="bar hp"></div>
+		</div>
+
+		<div class="status-line">
+		    <span class="label">MP</span>
+		    <span id="mp" th:text="${player.totalMp}">0</span> /
+		    <span id="mp-max" th:text="${player.maxMp}">0</span>
+		</div>
+		<div class="status-bar">
+		    <div id="mp-bar" class="bar mp"></div>
+		</div>
+<!--        <div>攻撃力：<span id="atk" th:text="${player?.atk ?: 0}">0</span></div>-->
+<!--        <div>守備力：<span id="def" th:text="${player?.def ?: 0}">0</span></div>-->
+<!--        <div>素早さ：<span id="spd" th:text="${player?.spd ?: 0}">0</span></div>-->
+<!--        <div>賢さ：<span id="wis" th:text="${player?.wis ?: 0}">0</span></div>-->
+<!--        <div>運の良さ：<span id="luk" th:text="${player?.luk ?: 0}">0</span></div>-->
+
+攻撃力：<span th:text="${player.totalAtk}">0</span><br>
+守備力：<span th:text="${player.totalDef}">0</span><br>
+素早さ：<span th:text="${player.totalSpd}">0</span><br>
+賢さ：<span th:text="${player.totalWis}">0</span><br>
+運の良さ：<span th:text="${player.totalLuk}">0</span>
+
+    </div>
+    <!-- ===== 中央：装備 & アイテムボックス ===== -->
+    <div class="equip-window">
+        <h3>装備</h3>
+        <div class="equip-item">
+            武器：
+            <span th:text="${player?.weapon != null ? player.weapon.name + '（ATK +' + player.weapon.atk + '）' : 'なし'}">なし</span>
+        </div>
+        <div class="equip-item">
+            鎧：
+            <span th:text="${player?.armor != null ? player.armor.name + '（DEF +' + player.armor.def + '）' : 'なし'}">なし</span>
+        </div>
+        <div class="equip-item">
+            盾：
+            <span th:text="${player?.shield != null ? player.shield.name + '（DEF +' + player.shield.def + '）' : 'なし'}">なし</span>
+        </div>
+		<h3>所持アイテム</h3>
+		<table border="1">
+		    <thead>
+		        <tr>
+		            <th>ID</th>
+		            <th>アイテム名</th>
+		            <th>効果</th>
+		        </tr>
+		    </thead>
+		    <tbody>
+		        <tr th:each="item, stat : ${inventorySlots}">
+		            <td th:text="${stat.index + 1}"></td>
+		            <td th:text="${item != null ? item.item.name : '空き'}">アイテム名</td>
+		            <td th:text="${item != null ? item.item.description : '-'}">説明</td>
+		        </tr>
+		    </tbody>
+		</table>
+    <!-- ===== 右：魔法 ===== -->
+    <div class="magic-window">
+        <h3>魔法</h3>
+        <ul>
+            <li th:each="spell : ${magic_spells ?: {}}">
+                <strong th:text="${spell?.name ?: '不明'}"></strong><br>
+                MP消費：<span th:text="${spell?.mpCost ?: 0}">0</span><br>
+                種別：<span th:text="${spell?.type ?: '不明'}"></span>
+                <div class="effect" th:text="${spell?.effect ?: '効果なし'}"></div>
+            </li>
+        </ul>
+        <p th:if="${magic_spells == null or #lists.isEmpty(magic_spells)}">
+            習得済みの魔法はありません。
+        </p>
+    </div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const hpEl = document.getElementById("hp");
+    const hpMaxEl = document.getElementById("hp-max");
+    const hpBar = document.getElementById("hp-bar");
+
+    const mpEl = document.getElementById("mp");
+    const mpMaxEl = document.getElementById("mp-max");
+    const mpBar = document.getElementById("mp-bar");
+
+    function updateBars(hp, maxHp, mp, maxMp) {
+        hpEl.textContent = hp;
+        mpEl.textContent = mp;
+        hpBar.style.width = (hp / maxHp * 100) + "%";
+        mpBar.style.width = (mp / maxMp * 100) + "%";
+    }
+
+    updateBars(
+        parseInt(hpEl.textContent),
+        parseInt(hpMaxEl.textContent),
+        parseInt(mpEl.textContent),
+        parseInt(mpMaxEl.textContent)
+    );
+});
+</script>
+</body>
+</html>

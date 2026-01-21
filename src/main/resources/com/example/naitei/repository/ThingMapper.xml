@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.ThingMapper">
+
+    <select id="findAll" resultType="com.example.naitei.entity.Thing">
+        SELECT
+            id,
+            name,
+            description,
+            price,
+            rarity
+        FROM thing
+    </select>
+
+    <select id="findById" parameterType="int"
+            resultType="com.example.naitei.entity.Thing">
+        SELECT
+            id,
+            name,
+            description,
+            price,
+            rarity
+        FROM thing
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO thing (
+            name, description, price, rarity
+        ) VALUES (
+            #{name}, #{description}, #{price}, #{rarity}
+        )
+    </insert>
+
+ <!--   <update id="update">
+        UPDATE thing
+        SET
+            name = #{name},
+            description = #{description},
+            price = #{price},
+            rarity = #{rarity}
+        WHERE id = #{id}
+    </update>
+ --> 
+    <delete id="deleteById">
+        DELETE FROM thing WHERE id = #{id}
+    </delete>
+
+</mapper>

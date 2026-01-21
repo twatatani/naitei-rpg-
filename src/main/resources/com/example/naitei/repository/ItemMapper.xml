@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.ItemMapper">
+    <resultMap id="ItemResultMap" type="com.example.naitei.entity.Item">
+        <!-- item テーブル -->
+        <id property="itemId" column="item_id"/>
+        <result property="effect" column="effect"/>
+        <result property="value" column="value"/>
+
+        <!-- Thing（親クラス） -->
+        <result property="id" column="thing_id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="price" column="price"/>
+        <result property="rarity" column="rarity"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="ItemResultMap">
+        SELECT
+            i.id        AS item_id,
+            i.thing_id,
+            i.effect,
+            i.value,
+            t.name,
+            t.description,
+            t.price,
+            t.rarity
+        FROM item i
+        JOIN thing t ON i.thing_id = t.id
+    </select>
+
+    <select id="findById" resultMap="ItemResultMap">
+        SELECT
+            i.id        AS item_id,
+            i.thing_id,
+            i.effect,
+            i.value,
+            t.name,
+            t.description,
+            t.price,
+            t.rarity
+        FROM item i
+        JOIN thing t ON i.thing_id = t.id
+        WHERE i.id = #{id}
+    </select>
+
+    <insert id="insert">
+        INSERT INTO item (
+            thing_id, effect, value
+        ) VALUES (
+            #{id}, #{effect}, #{value}
+        )
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM item WHERE id = #{id}
+    </delete>
+    
+    <select id="findByThingId" parameterType="int" resultMap="ItemResultMap">
+    SELECT
+        i.id AS item_id,
+        i.thing_id,
+        i.effect,
+        t.name,
+        t.description,
+        t.price,
+        t.rarity
+    FROM item i
+    JOIN thing t ON i.thing_id = t.id
+    WHERE i.thing_id = #{thingId}
+</select>
+
+</mapper>

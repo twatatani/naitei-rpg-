@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.LevelUpMapper">
+
+    <!-- resultMap で列名とJavaフィールド名を明示的に対応 -->
+    <resultMap id="levelResultMap" type="com.example.naitei.entity.Level">
+        <id property="lvl" column="lvl"/>
+        <result property="nextlvl" column="nextlvl"/>
+        <result property="hpIncrease" column="hp_increase"/>
+        <result property="mpIncrease" column="mp_increase"/>
+        <result property="atkIncrease" column="atk_increase"/>
+        <result property="defIncrease" column="def_increase"/>
+        <result property="spdIncrease" column="spd_increase"/>
+        <result property="wisIncrease" column="wis_increase"/>
+        <result property="lukIncrease" column="luk_increase"/>
+    </resultMap>
+
+    <!-- ステータス取得クエリ -->
+    <select id="findStatusByLevel"
+            parameterType="int"
+            resultMap="levelResultMap">
+        SELECT
+            lvl,
+            nextlvl,
+            hp_increase,
+            mp_increase,
+            atk_increase,
+            def_increase,
+            spd_increase,
+            wis_increase,
+            luk_increase
+        FROM level_up
+        WHERE lvl = #{lvl}
+    </select>
+
+</mapper>

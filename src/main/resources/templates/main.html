@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Main Screen</title>
+
+	<!-- ★ RPG向けフォント（日本語OK） -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+	<!-- 背景 -->
+	<img class="full-image" th:src="@{/img/town.image.jpg}">
+
+	<!-- キャラ -->
+	<div class="char char-right" data-name="魔術師">
+		<img th:src="@{/img/character/Mage.webp}">
+	</div>
+
+	<div class="char char-top-right" data-name="斧兵">
+		<img th:src="@{/img/character/Axeman.png}">
+	</div>
+
+	<div class="char char-center-right-1" data-name="弓兵">
+		<img th:src="@{/img/character/Archer.png}">
+	</div>
+
+	<div class="char char-center-right-2" data-name="盾兵">
+		<img th:src="@{/img/character/Defender.png}">
+	</div>
+
+	<div class="char char-center-1" data-name="戦士">
+		<img th:src="@{/img/character/Warrior.png}">
+	</div>
+
+	<div class="char char-center-2" data-name="剣士">
+		<img th:src="@{/img/character/Saber.png}">
+	</div>
+
+	<div class="char char-center-left-1" data-name="凶戦士">
+		<img th:src="@{/img/character/Berserker.png}">
+	</div>
+
+	<div class="char char-center-left-2" data-name="槍兵">
+		<img th:src="@{/img/character/Lancer.png}">
+	</div>
+
+	<div class="menu">
+		<button th:onclick="|location.href='@{/shop}'|">ショップ</buttonth:onclick="|location.href='@{/item}'|">
+		<button th:onclick="|location.href='@{/item}'|">アイテム</button>
+		<button th:onclick="|location.href='@{/status}'|">ステータス</button>
+		<button th:onclick="|location.href='@{/dungeon}'|">ダンジョン</button>
+		<button th:onclick="|location.href='@{/title}'|">ログアウト</button>
+	</div>
+</body>
+</html>

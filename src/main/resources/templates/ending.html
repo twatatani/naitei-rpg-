@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+
+<head>
+	<meta charset="UTF-8">
+	<title>Ending</title>
+	<link rel="stylesheet" href="/css/ending.css">
+	<link rel="icon" href="/img/monster/kohacu.com_003134_20201026.png">
+</head>
+
+<body>
+
+	<div class="ending-container">
+
+		<!-- スタッフロール -->
+		<div class="credits">
+			<h1>STAFF</h1>
+			<p>タイトル画面：所　愛美</p>
+			<p>メイン画面：久保　汰斗</p>
+			<p>ショップ画面：綿谷　剛</p>
+			<p>ダンジョン制作：管　翔</p>
+			<p>ステータス管理：矢次　勇輔</p>
+			<p>戦闘画面：西村　達空</p>
+			<p>アイテム管理：山口　駿</p>
+		</div>
+
+		<div class="leader" id="leader">
+			監督：久保　汰斗
+		</div>
+
+		<!-- 最後に中央で表示するメッセージ -->
+		<div class="thank-you" id="thankYou">
+			Thank you for playing!
+		</div>
+
+	</div>
+
+	<script>
+		// スタッフロール終了後にリーダー表示
+		setTimeout(() => {
+			document.getElementById("leader").classList.add("leader-move");
+		}, 15000);
+
+		// ② リーダーをフェードアウト
+		setTimeout(() => {
+			document.getElementById("leader").classList.add("fade-out");
+		}, 21000); // リーダー表示から3秒後	
+
+		// スタッフロールが終わったら表示＋フェードイン
+		setTimeout(() => {
+			const thank = document.getElementById("thankYou");
+			thank.style.display = "block";      // 表示
+			thank.classList.add("fade-in");      // フェードイン用クラス追加
+		}, 23000); // スクロール時間に合わせる
+
+		// 自動でタイトル画面に戻る場合（任意）
+		setTimeout(() => {
+			window.location.href = "/title";
+		}, 28000);
+	</script>
+</body>
+
+</html>

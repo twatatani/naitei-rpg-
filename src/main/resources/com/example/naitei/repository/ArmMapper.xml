@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.naitei.repository.ArmMapper">
+
+    <!-- =====================================
+         Arm + Thing（継承） ResultMap
+         ===================================== -->
+    <resultMap id="ArmResultMap" type="com.example.naitei.entity.Arm">
+
+        <!-- arm テーブル -->
+        <id     property="armId" column="arm_id"/>
+
+        <result property="armType"
+                column="arm_type"
+                javaType="com.example.naitei.entity.ArmType"
+                typeHandler="org.apache.ibatis.type.EnumTypeHandler"/>
+
+        <result property="atk" column="atk"/>
+        <result property="def" column="def"/>
+        <result property="hp"  column="hp"/>
+        <result property="mp"  column="mp"/>
+        <result property="spd" column="spd"/>
+        <result property="wis" column="wis"/>
+        <result property="luk" column="luk"/>
+
+        <!-- thing（親クラス） -->
+        <result property="id"          column="thing_id"/>
+        <result property="name"        column="name"/>
+        <result property="description" column="description"/>
+        <result property="price"       column="price"/>
+        <result property="rarity"      column="rarity"/>
+
+    </resultMap>
+
+    <!-- =====================================
+         全件取得
+         ===================================== -->
+    <select id="findAll" resultMap="ArmResultMap">
+        SELECT
+            a.id        AS arm_id,
+            a.thing_id,
+            a.arm_type,
+            a.atk,
+            a.def,
+            a.hp,
+            a.mp,
+            a.spd,
+            a.wis,
+            a.luk,
+            t.name,
+            t.description,
+            t.price,
+            t.rarity
+        FROM arm a
+        JOIN thing t ON a.thing_id = t.id
+        ORDER BY a.id
+    </select>
+
+    <!-- =====================================
+         ID 指定取得（armId）
+         ===================================== -->
+    <select id="findById" parameterType="int" resultMap="ArmResultMap">
+        SELECT
+            a.id        AS arm_id,
+            a.thing_id,
+            a.arm_type,
+            a.atk,
+            a.def,
+            a.hp,
+            a.mp,
+            a.spd,
+            a.wis,
+            a.luk,
+            t.name,
+            t.description,
+            t.price,
+            t.rarity
+        FROM arm a
+        JOIN thing t ON a.thing_id = t.id
+        WHERE a.id = #{id}
+    </select>
+
+    <!-- =====================================
+         登録
+         ===================================== -->
+    <insert id="insert" parameterType="com.example.naitei.entity.Arm" useGeneratedKeys="true" keyProperty="armId">
+    INSERT INTO arm (
+        thing_id,
+        arm_type,
+        atk,
+        def,
+        hp,
+        mp,
+        spd,
+        wis,
+        luk
+    ) VALUES (
+        #{id},        <!-- Thing.id -->
+        #{armType},
+        #{atk},
+        #{def},
+        #{hp},
+        #{mp},
+        #{spd},
+        #{wis},
+        #{luk}
+    )
+</insert>
+
+
+
+    <!-- =====================================
+         更新
+         ===================================== -->
+    <update id="update" parameterType="com.example.naitei.entity.Arm">
+        UPDATE arm
+        SET
+            arm_type = #{armType},
+            atk      = #{atk},
+            def      = #{def},
+            hp       = #{hp},
+            mp       = #{mp},
+            spd      = #{spd},
+            wis      = #{wis},
+            luk      = #{luk}
+        WHERE id = #{armId}
+    </update>
+
+    <!-- =====================================
+         削除
+         ===================================== -->
+    <delete id="deleteById" parameterType="int">
+        DELETE FROM arm
+        WHERE id = #{id}
+    </delete>
+    
+    <select id="findByThingId" parameterType="int" resultMap="ArmResultMap">
+    SELECT
+        a.id        AS arm_id,
+        a.thing_id,
+        a.arm_type,
+        a.atk,
+        a.def,
+        a.hp,
+        a.mp,
+        a.spd,
+        a.wis,
+        a.luk,
+        t.name,
+        t.description,
+        t.price,
+        t.rarity
+    FROM arm a
+    JOIN thing t ON a.thing_id = t.id
+    WHERE a.thing_id = #{thingId}
+</select>
+    
+
+</mapper>

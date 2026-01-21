@@ -1,0 +1,241 @@
+/* ===== 基本リセット ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  font-family: sans-serif;
+}
+
+.dungeon {
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  justify-content: center;
+  align-content: center;
+}
+
+/* ===== タイル共通 ===== */
+.dungeon div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+/* ===== 地形 ===== */
+.wall {
+  background-image: url('/img/floor.wall.etc/wall.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.floor {
+  background-image: url('/img/floor.wall.etc/floor.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.entrance {
+  background-image: url('/img/floor.wall.etc/iriguchi.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.exit {
+  background-image: url('/img/floor.wall.etc/door.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===== 宝箱 ===== */
+.treasure {
+  position: relative;
+  background-image: url('/img/floor.wall.etc/floor.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.treasure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/treasure/treasure.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.treasure.opened::before {
+  background-image: url('/img/treasure/treasure_open.png');
+}
+
+/* ===== 敵・ボス ===== */
+.enemy::after,
+.boss::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+.enemy::after {
+  background-image: url('/img/dungeon_monster/enemy.png');
+  z-index: 9;
+}
+/* ボスタイルの親divはoverflow visibleに */
+/* ボスタイル本体 */
+.dungeon div.boss {
+  position: relative;
+  overflow: visible;
+  z-index: 20;
+}
+
+.boss::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% * 3);
+  height: calc(100% * 3);
+  background-image: url('/img/dungeon_monster/mao.png');
+  background-size: cover;
+  background-position: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 11;
+}
+
+
+/* ===== プレイヤー ===== */
+.player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/character/Hero.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#floor-choice-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+
+  /* 追加部分 */
+  width: 220px;              /* 親枠の幅を固定 */
+  padding: 16px;             /* 内側余白 */
+  border: 2px solid white;   /* 外枠の線 */
+  background-color: #111;    /* 外枠の背景色 */
+  border-radius: 8px;        /* 角を丸く */
+  box-sizing: border-box;    /* padding込みで幅計算 */
+}
+
+#floor-choice-inner .floor-btn {
+  width: 100%;               /* 親の幅いっぱいに広げる */
+  box-sizing: border-box;    /* padding込みで幅計算 */
+
+  /* 既存スタイルはそのまま維持 */
+  color: #fff;
+  background: #111;
+  border: 2px solid #fff;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s, color 0.2s;
+}
+
+#floor-choice-inner .floor-btn.selected {
+  background: #333;
+  outline: 2px solid yellow;
+  color: #fff;
+}
+
+
+
+/* ===== メニューオーバーレイ ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 20000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.menu-window {
+  background: #111;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 20px;
+  min-width: 300px;
+}
+
+/* ボス演出テキストウィンドウ */
+#boss-speech {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#boss-speech-inner {
+  width: 90%;
+  max-width: 800px;
+  margin-bottom: 40px;
+  background: #111;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 20px;
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* 文字送り中のカーソル表示 */
+#boss-speech .cursor {
+  display: inline-block;
+  width: 12px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+/* ===== 画面全体ラッパー ===== */
+#screen {
+  width: 100vw;
+  height: 100vh;
+  transform-origin: center center;
+  will-change: transform, filter;
+}
+
+#screen.enemy-hit {
+  animation: enemy-hit-anim 1.5s cubic-bezier(0.4,0,1,1) forwards;
+}
+
+@keyframes enemy-hit-anim {
+  0% { transform: rotate(0deg) scale(1); filter: blur(0px); }
+  100% { transform: rotate(540deg) scale(1.5); filter: blur(6px); }
+}
